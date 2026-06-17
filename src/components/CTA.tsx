@@ -12,7 +12,7 @@ export function CTA() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="glow-border relative overflow-hidden rounded-[2rem] px-6 py-16 text-center sm:px-12"
+        className="glow-border relative overflow-hidden rounded-[2.5rem] px-6 py-16 text-center sm:rounded-[3rem] sm:px-12"
       >
         {/* cinematic image backdrop + glow */}
         <img src={asset('/sections/cta.webp')} alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
