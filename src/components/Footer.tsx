@@ -1,35 +1,33 @@
-import { Clapperboard } from 'lucide-react'
-import { FOOTER, CONTACT } from '../data/site'
+import { Clapperboard, ArrowRight } from 'lucide-react'
+import { FOOTER, CONTACT, BRAND } from '../data/site'
+import { SocialIcons } from './ui/SocialIcons'
 import { scrollToId } from '../lib/scroll'
 
 export function Footer() {
   return (
-    <footer className="relative mt-10 border-t border-pur/15">
-      <div className="absolute inset-x-0 top-0 h-px bg-pur-line opacity-70" />
-      <div className="section grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-ink-800 text-white/70">
+      <div className="section grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-1">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-pur-violet to-pur-neon shadow-glow-sm">
-              <Clapperboard className="h-5 w-5 text-white" />
+            <span className="grid h-10 w-10 place-items-center rounded-md bg-gold text-ink">
+              <Clapperboard className="h-5 w-5" />
             </span>
-            <span className="font-display text-lg font-bold">
-              Cine<span className="text-gradient">Films</span>
+            <span className="font-display text-2xl font-semibold uppercase tracking-wide text-white">
+              {BRAND.name}
             </span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            Cinematic video editing and creative production for agencies, creators, brands, and
-            businesses.
-          </p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">{FOOTER.about}</p>
+          <SocialIcons className="mt-6" tone="light" />
         </div>
 
         {/* Services */}
         <div>
-          <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-pur-lav">Services</h4>
+          <h4 className="mb-5 font-display text-xl font-semibold uppercase tracking-wide text-white">Services</h4>
           <ul className="space-y-2.5">
             {FOOTER.services.map((s) => (
               <li key={s}>
-                <button onClick={() => scrollToId('#services')} className="text-sm text-muted transition hover:text-fg cursor-pointer">
+                <button onClick={() => scrollToId('#services')} className="cursor-pointer text-sm transition hover:text-gold">
                   {s}
                 </button>
               </li>
@@ -37,28 +35,47 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Company + Contact */}
+        {/* Company */}
         <div>
-          <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-pur-lav">Company</h4>
+          <h4 className="mb-5 font-display text-xl font-semibold uppercase tracking-wide text-white">Company</h4>
           <ul className="space-y-2.5">
             {FOOTER.company.map((c) => (
               <li key={c.href}>
-                <button onClick={() => scrollToId(c.href)} className="text-sm text-muted transition hover:text-fg cursor-pointer">
+                <button onClick={() => scrollToId(c.href)} className="cursor-pointer text-sm transition hover:text-gold">
                   {c.label}
                 </button>
               </li>
             ))}
           </ul>
-          <ul className="mt-5 space-y-1.5 text-sm text-muted">
-            <li><a href={`mailto:${CONTACT.email}`} className="transition hover:text-fg">{CONTACT.email}</a></li>
-            <li><a href={`tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`} className="transition hover:text-fg">{CONTACT.phone}</a></li>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h4 className="mb-5 font-display text-xl font-semibold uppercase tracking-wide text-white">Get in touch</h4>
+          <ul className="space-y-2.5 text-sm">
+            <li>
+              <a href={`mailto:${CONTACT.email}`} className="transition hover:text-gold">
+                {CONTACT.email}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`} className="transition hover:text-gold">
+                {CONTACT.phone}
+              </a>
+            </li>
             <li>{CONTACT.location}</li>
           </ul>
+          <button
+            onClick={() => scrollToId('#contact')}
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-gold transition hover:text-gold-soft"
+          >
+            Start a project <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
 
-      <div className="border-t border-white/5 py-6 text-center text-xs text-muted">
-        © 2026 CineFilms. All rights reserved.
+      <div className="border-t border-white/10 py-6 text-center text-xs text-white/50">
+        © 2026 {BRAND.name}. All rights reserved.
       </div>
     </footer>
   )

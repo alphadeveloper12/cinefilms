@@ -5,13 +5,16 @@ import { cn } from '../../lib/cn'
 type Props = {
   children: ReactNode
   onClick?: () => void
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'outline' | 'light' | 'ghost'
   className?: string
   type?: 'button' | 'submit'
   full?: boolean
 }
 
-/** Reusable button with purple glow (primary) / glass outline (secondary). */
+/**
+ * Linoor-style button: gold fill (primary), dark outline (outline),
+ * white outline for dark sections (light), or plain text (ghost).
+ */
 export function Button({
   children,
   onClick,
@@ -21,18 +24,18 @@ export function Button({
   full,
 }: Props) {
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-200 cursor-pointer'
+    'inline-flex items-center justify-center gap-2 rounded-md px-7 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors duration-200 cursor-pointer'
   const skins = {
-    primary:
-      'bg-gradient-to-r from-pur-violet to-pur-neon text-white shadow-glow-sm hover:shadow-glow-lg',
-    secondary: 'glass text-fg hover:border-pur-neon/60 hover:text-pur-lav',
-    ghost: 'text-muted hover:text-fg',
+    primary: 'bg-gold text-ink hover:bg-ink hover:text-white shadow-gold',
+    outline: 'border-2 border-ink/15 text-ink hover:border-gold hover:text-gold',
+    light: 'border-2 border-white/30 text-white hover:bg-gold hover:border-gold hover:text-ink',
+    ghost: 'text-body hover:text-gold',
   }
   return (
     <motion.button
       type={type}
       onClick={onClick}
-      whileHover={{ scale: 1.04, y: -1 }}
+      whileHover={{ y: -2 }}
       whileTap={{ scale: 0.97 }}
       className={cn(base, skins[variant], full && 'w-full', className)}
     >

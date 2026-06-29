@@ -5,14 +5,14 @@ import { AnimatedSection, fadeUp } from './ui/AnimatedSection'
 
 export function Stats() {
   return (
-    <AnimatedSection className="section -mt-6 pb-8">
-      <div className="glass-strong grid grid-cols-2 gap-6 rounded-3xl px-6 py-8 sm:px-10 lg:grid-cols-4">
+    <AnimatedSection className="bg-ink py-20 sm:py-24">
+      <div className="section grid grid-cols-2 gap-10 lg:grid-cols-4">
         {STATS.map((s) => (
           <motion.div key={s.label} variants={fadeUp} className="text-center">
-            <div className="font-display text-3xl font-bold text-gradient sm:text-4xl">
-              {s.display ? s.display : <Counter to={s.value} suffix={s.suffix} />}
+            <div className="font-display text-5xl font-semibold text-gold sm:text-6xl">
+              <Counter to={s.value} suffix={s.suffix} />
             </div>
-            <p className="mt-1.5 text-sm text-muted">{s.label}</p>
+            <p className="mt-2 text-sm uppercase tracking-[0.15em] text-white/60">{s.label}</p>
           </motion.div>
         ))}
       </div>

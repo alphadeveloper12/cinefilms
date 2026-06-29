@@ -3,132 +3,153 @@ import {
   MonitorPlay,
   Layers,
   Megaphone,
-  Sparkles,
   Wand2,
-  Send,
-  Compass,
-  Scissors,
-  MessageSquareReply,
-  PackageCheck,
-  Zap,
-  Eye,
-  Gem,
-  Users,
+  Film,
+  Camera,
+  Palette,
+  Heart,
+  Globe2,
+  ShieldCheck,
+  Lightbulb,
   type LucideIcon,
 } from 'lucide-react'
 
+export const BRAND = {
+  name: 'CineFilms',
+  tagline: 'Your Creative Video Partners',
+  hours: 'Mon – Fri, 9am – 7pm',
+}
+
+export const HERO = {
+  pretitle: 'welcome to CineFilms',
+  title: 'Your Creative Video Partners',
+  lead: 'A creative video studio crafting films, motion graphics, and brand stories that hold attention and move people to act.',
+}
+
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Works', href: '#works' },
-  { label: 'Process', href: '#process' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Team', href: '#team' },
   { label: 'Contact', href: '#contact' },
 ]
 
-export const STATS = [
-  { value: 500, suffix: '+', label: 'Videos Edited' },
-  { value: 50, suffix: 'M+', label: 'Views Generated' },
-  { value: 40, suffix: '+', label: 'Brands Served' },
-  { value: 0, display: '24–72h', label: 'Turnaround' },
+export type Social = { label: string; href: string; icon: string }
+export const SOCIALS: Social[] = [
+  { label: 'Twitter', href: '#', icon: 'twitter' },
+  { label: 'Facebook', href: '#', icon: 'facebook' },
+  { label: 'YouTube', href: '#', icon: 'youtube' },
+  { label: 'Vimeo', href: '#', icon: 'vimeo' },
+  { label: 'LinkedIn', href: '#', icon: 'linkedin' },
 ]
 
-export type Service = { title: string; desc: string; icon: LucideIcon }
+export const ABOUT = {
+  heading: 'Idea development, the craft of the edit, and the joy of storytelling',
+  lead: "We are a team of editors, cinematographers, and designers who believe every brand carries a story worth telling well. From the first frame to the final export, we obsess over pacing, rhythm, and emotion.",
+  body: "CineFilms began as a small editing room and grew into a full creative studio serving creators, agencies, and brands around the world. We bring diverse perspectives to every project — and a shared belief that great video moves people to act.",
+  signature: "Let's tell your story together",
+}
+
+export type Service = { title: string; desc: string; icon: LucideIcon; image: string }
 export const SERVICES: Service[] = [
   {
-    title: 'Short-Form Reels',
-    desc: 'TikTok, Instagram Reels, YouTube Shorts, hooks, captions, pacing, sound design, and retention-focused edits.',
-    icon: Zap,
+    title: 'Video Production',
+    desc: 'End-to-end production and editing — commercials, brand films, and campaign-ready creative.',
+    icon: Film,
+    image: '/services/commercial.webp',
   },
   {
-    title: 'YouTube Editing',
-    desc: 'Long-form editing, storytelling structure, jump cuts, B-roll, motion graphics, thumbnail support, and audience retention.',
-    icon: MonitorPlay,
-  },
-  {
-    title: 'Agency White-Label Editing',
-    desc: 'Reliable editing support for marketing agencies, creators, and production houses under your brand.',
-    icon: Layers,
-  },
-  {
-    title: 'Commercial Video Editing',
-    desc: 'Premium brand ads, corporate films, product promos, and campaign-ready creative assets.',
-    icon: Megaphone,
-  },
-  {
-    title: 'Event Highlights',
-    desc: 'Cinematic wedding films, corporate events, launch videos, conferences, and recap edits.',
-    icon: Clapperboard,
-  },
-  {
-    title: 'Motion Graphics & VFX',
-    desc: 'Animated titles, clean lower thirds, transitions, visual effects, and branded graphic systems.',
+    title: 'Animation & Motion',
+    desc: 'Animated titles, lower thirds, transitions, and branded motion-graphic systems.',
     icon: Wand2,
-  },
-]
-
-export type Work = { title: string; desc: string; category: string; hue: [number, number]; image?: string }
-export const WORKS: Work[] = [
-  { title: 'Luxury Brand Commercial', desc: 'High-end campaign edit with cinematic pacing.', category: 'Commercial', hue: [268, 290], image: '/works/commercial.webp' },
-  { title: 'Viral Reel Campaign', desc: 'Short-form social content built for attention.', category: 'Short-Form', hue: [300, 260], image: '/works/reel.webp' },
-  { title: 'YouTube Documentary', desc: 'Story-driven long-form edit with emotional structure.', category: 'YouTube', hue: [255, 285], image: '/works/documentary.webp' },
-  { title: 'Wedding Highlight Film', desc: 'Cinematic memory film with premium color grading.', category: 'Event', hue: [315, 270], image: '/works/wedding.webp' },
-  { title: 'Corporate Promo', desc: 'Professional business overview for digital campaigns.', category: 'Brand', hue: [248, 278], image: '/works/corporate.webp' },
-  { title: 'Music Video Edit', desc: 'Creative rhythm-based edit with visual effects.', category: 'Music', hue: [290, 250], image: '/works/music.webp' },
-]
-
-export type Step = { title: string; desc: string; icon: LucideIcon }
-export const PROCESS: Step[] = [
-  { title: 'Send Footage', desc: 'Upload your raw footage, brief, references, brand guidelines, and target platform.', icon: Send },
-  { title: 'Creative Direction', desc: 'We define pacing, hook, structure, style, sound, graphics, and delivery format.', icon: Compass },
-  { title: 'Edit & Enhance', desc: 'Our team handles editing, color, audio, motion graphics, captions, and review versions.', icon: Scissors },
-  { title: 'Review & Revise', desc: 'You review, request changes, and we refine until the video is ready.', icon: MessageSquareReply },
-  { title: 'Final Delivery', desc: 'Receive polished exports optimized for YouTube, TikTok, Instagram, ads, or events.', icon: PackageCheck },
-]
-
-export type Benefit = { title: string; desc: string; icon: LucideIcon }
-export const BENEFITS: Benefit[] = [
-  { title: 'Fast Turnaround', desc: 'Built for teams that need consistent video output without delays.', icon: Zap },
-  { title: 'Retention-First Editing', desc: 'Every cut, caption, sound, and transition is designed to keep viewers watching.', icon: Eye },
-  { title: 'Premium Visual Quality', desc: 'Cinematic color, clean audio, smooth motion, and polished storytelling.', icon: Gem },
-  { title: 'Scalable Creative Team', desc: 'A reliable editing partner for ongoing content production and agency workload.', icon: Users },
-]
-
-export type Testimonial = { quote: string; name: string; role: string; avatar: string }
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      'CineFilms transformed our raw footage into premium videos that looked like a national campaign. The edits were fast, clean, and highly creative.',
-    name: 'Mike Johnson',
-    role: 'Marketing Agency Owner',
-    avatar: '/people/mike.webp',
+    image: '/services/motion.webp',
   },
   {
-    quote:
-      'Our retention improved immediately after switching to CineFilms. Their pacing, captions, and hooks are exactly what short-form content needs.',
-    name: 'Sarah Mitchell',
-    role: 'Content Creator',
-    avatar: '/people/sarah.webp',
+    title: 'Photography',
+    desc: 'On-set stills, product shoots, and editorial imagery to support your visual story.',
+    icon: Camera,
+    image: '/services/youtube.webp',
   },
   {
-    quote:
-      'They understood our brand style quickly and delivered polished event highlights that impressed our entire team.',
-    name: 'David Chen',
-    role: 'Corporate Client',
-    avatar: '/people/david.webp',
+    title: 'Design & Print',
+    desc: 'Thumbnails, key art, decks, and print collateral that match your on-screen brand.',
+    icon: Palette,
+    image: '/services/whitelabel.webp',
+  },
+  {
+    title: 'Event Coverage',
+    desc: 'Cinematic highlight films for conferences, launches, weddings, and live events.',
+    icon: Clapperboard,
+    image: '/services/events.webp',
   },
 ]
 
-export const PROJECT_TYPES = [
-  'Short-Form Reels',
-  'YouTube Editing',
-  'Commercial Video',
-  'Event Highlight',
-  'Motion Graphics / VFX',
-  'Agency White-Label Editing',
+export const SHOWCASE = {
+  eyebrow: 'Experience CineFilms',
+  heading: 'Exploring stories worth watching',
+  desc: 'A reel of recent edits across short-form, long-form, and brand campaigns — built to hold attention from the first frame.',
+  poster: '/hero.webp',
+  cta: 'Discover more',
+}
+
+export const STORY = {
+  eyebrow: 'Our Philosophy',
+  heading: 'The smartest route to your story',
+  body: [
+    'Humans have told stories around fires, on stages, and across screens for thousands of years. The medium changes; the craft of holding an audience does not.',
+    'We map the shortest, sharpest path from your raw footage to a finished piece that lands — choosing the right cut, the right sound, and the right moment to let the story breathe.',
+  ],
+  points: ['Story-first editing', 'Cinematic color & sound', 'Delivered on schedule'],
+  image: '/works/documentary.webp',
+}
+
+export const STATS = [
+  { value: 500, suffix: '+', label: 'Videos Edited' },
+  { value: 120, suffix: '+', label: 'Design & Print' },
+  { value: 80, suffix: '+', label: 'Photo Shoots' },
+  { value: 60, suffix: '+', label: 'Motion Projects' },
 ]
 
-export const BUDGETS = ['Under $500', '$500 - $1,500', '$1,500 - $5,000', '$5,000+']
+export type Value = { title: string; desc: string; icon: LucideIcon }
+export const VALUES: Value[] = [
+  {
+    title: 'Story With Purpose',
+    desc: 'Video that informs, moves, and earns attention — never noise for its own sake.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Craft Over Shortcuts',
+    desc: 'Cinematic color, clean audio, and considered pacing on every single frame.',
+    icon: Heart,
+  },
+  {
+    title: 'Creative For Everyone',
+    desc: 'Inclusive storytelling that represents real people and real perspectives.',
+    icon: Globe2,
+  },
+  {
+    title: 'Reliable Partnership',
+    desc: 'Clear timelines, honest communication, and work delivered when we say it will be.',
+    icon: ShieldCheck,
+  },
+]
+
+export type Member = { name: string; role: string; avatar: string }
+export const TEAM: Member[] = [
+  { name: 'Aria Khan', role: 'Creative Director', avatar: '/people/sarah.webp' },
+  { name: 'Daniel Reyes', role: 'Lead Editor', avatar: '/people/mike.webp' },
+  { name: 'Omar Faruk', role: 'Cinematographer', avatar: '/people/david.webp' },
+  { name: 'Lena Cole', role: 'Motion Designer', avatar: '/people/sarah.webp' },
+  { name: 'Marcus Hale', role: 'Colorist', avatar: '/people/mike.webp' },
+  { name: 'Priya Nair', role: 'Producer', avatar: '/people/david.webp' },
+]
+
+export const CTA = {
+  heading: 'Bring your ideas to life. Create what you imagine.',
+  sub: "Tell us what you're building and we'll shape it into something worth watching.",
+  button: "Let's hear your story",
+}
 
 export const CONTACT = {
   email: 'hello@cinefilms.studio',
@@ -137,15 +158,21 @@ export const CONTACT = {
   availability: 'Available for international projects',
 }
 
+export const PROJECT_TYPES = [
+  'Video Production',
+  'Animation & Motion',
+  'Photography',
+  'Design & Print',
+  'Event Coverage',
+]
+
+export const BUDGETS = ['Under $500', '$500 - $1,500', '$1,500 - $5,000', '$5,000+']
+
 export const FOOTER = {
-  services: ['Short-Form Editing', 'YouTube Editing', 'Commercial Videos', 'Event Highlights', 'Motion Graphics'],
-  company: [
-    { label: 'Home', href: '#home' },
-    { label: 'Services', href: '#services' },
-    { label: 'Works', href: '#works' },
-    { label: 'Process', href: '#process' },
-    { label: 'Contact', href: '#contact' },
-  ],
+  about:
+    'CineFilms is a creative video studio crafting films, motion graphics, and brand stories that move people.',
+  services: ['Video Production', 'Animation & Motion', 'Photography', 'Design & Print', 'Event Coverage'],
+  company: NAV_LINKS,
 }
 
-export { Sparkles }
+export { MonitorPlay, Layers, Megaphone }

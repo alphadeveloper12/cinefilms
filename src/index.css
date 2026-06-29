@@ -1,99 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Shadows+Into+Light&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
 
   body {
-    @apply bg-ink-900 text-fg font-sans antialiased;
+    @apply bg-white font-sans text-body antialiased;
     margin: 0;
     overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-ink;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
   }
 
   ::selection {
-    background: rgba(168, 85, 247, 0.35);
-    color: #fff;
+    background: rgba(240, 182, 50, 0.35);
+    color: #1c1e22;
   }
 
   :focus-visible {
-    outline: 2px solid #a855f7;
+    outline: 2px solid #f0b632;
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 3px;
   }
 
   ::-webkit-scrollbar {
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #05030a;
+    background: #f4f5f8;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(#7c3aed, #a855f7);
+    background: #c9cdd6;
     border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f0b632;
   }
 }
 
 @layer components {
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid rgba(168, 85, 247, 0.18);
-  }
-  .glass-strong {
-    background: rgba(13, 6, 24, 0.72);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border: 1px solid rgba(168, 85, 247, 0.22);
-  }
-
-  .text-gradient {
-    background: linear-gradient(100deg, #c4b5fd, #a855f7, #d946ef, #a855f7, #c4b5fd);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 6s linear infinite;
-  }
-
   .section {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
-}
 
-@layer utilities {
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(168, 85, 247, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(168, 85, 247, 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
+  /* Linoor-style section heading block */
+  .sub-title {
+    @apply mb-3 inline-flex items-center gap-2 font-script text-xl text-gold sm:text-2xl;
   }
-  .glow-border {
-    position: relative;
-    border-radius: inherit;
+
+  .heading-xl {
+    @apply font-display font-semibold uppercase leading-[0.95] tracking-tight text-ink;
+    font-size: clamp(2rem, 5vw, 3.4rem);
   }
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: conic-gradient(from var(--angle, 0deg), transparent, #a855f7, #7c3aed, transparent 40%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    animation: border-spin 6s linear infinite;
-    opacity: 0.85;
+
+  .card {
+    @apply rounded-lg border border-line bg-white shadow-card transition-all duration-300;
   }
 }
 
@@ -101,18 +75,6 @@
   to {
     transform: translateX(-50%);
   }
-}
-
-@keyframes shimmer {
-  to {
-    background-position: 200% center;
-  }
-}
-
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
 }
 
 @media (prefers-reduced-motion: reduce) {

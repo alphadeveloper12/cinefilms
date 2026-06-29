@@ -7,31 +7,30 @@ type Props = {
   title: React.ReactNode
   subtitle?: string
   center?: boolean
+  dark?: boolean
   className?: string
 }
 
-/** Eyebrow + large heading + subtitle, animated as fade-up items. */
-export function SectionHeader({ eyebrow, title, subtitle, center = true, className }: Props) {
+/** Script sub-title (gold) + large uppercase Teko heading + optional subtitle. */
+export function SectionHeader({ eyebrow, title, subtitle, center = true, dark = false, className }: Props) {
   return (
-    <div className={cn(center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className)}>
+    <div className={cn(center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl', className)}>
       {eyebrow && (
-        <motion.p
-          variants={fadeUp}
-          className={cn(
-            'mb-4 inline-flex items-center gap-2 rounded-full border border-pur/25 bg-pur/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-pur-lav',
-          )}
-        >
+        <motion.p variants={fadeUp} className="sub-title">
           {eyebrow}
         </motion.p>
       )}
       <motion.h2
         variants={fadeUp}
-        className="font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl"
+        className={cn('heading-xl', dark && '!text-white')}
       >
         {title}
       </motion.h2>
       {subtitle && (
-        <motion.p variants={fadeUp} className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+        <motion.p
+          variants={fadeUp}
+          className={cn('mt-4 text-base leading-relaxed sm:text-lg', dark ? 'text-white/70' : 'text-body')}
+        >
           {subtitle}
         </motion.p>
       )}
